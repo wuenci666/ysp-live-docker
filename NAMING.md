@@ -4,7 +4,7 @@
 > 所有 YSP 央视频直播 Docker 系列的 **镜像仓库名、镜像标签、容器名、Compose project 名**
 > 都必须严格遵循本规范。新增任何版本时，直接套用本文公式即可，避免格式/规则异常。
 >
-> 适用范围：v3.0 ~ v20261124-G 全系列（含各 `-G` 卫视完整版）及今后发布的所有新版本。
+> 适用范围：v3.0 ~ v20261124-New-G 全系列（含各 `-G` 卫视完整版）及今后发布的所有新版本。
 
 ---
 
@@ -19,7 +19,7 @@ convention:
   repo_remote: "wuenci514/ysp-live"           # = {hub_user}/ysp-live
   version_pattern: "vMAJOR.MINOR[-G]"         # 例：v9.4、v9.4-G
   tag_pattern: "vMAJOR.MINOR[-G] | latest"    # 镜像标签 = 版本号；latest 为浮动标签
-  latest_points_to: "v20261124-G"              # 当前最新稳定版（发布新版本时更新此值）
+  latest_points_to: "v20261124-New-G"          # 当前最新稳定版（发布新版本时更新此值）
   container_name: "ysp-live-<slug>"           # slug 规则见下
   compose_project_name: "ysp-live-<slug>"     # 必须等于 container_name（显式声明 name:）
   slug_rule: "v + version.without('v','.','-')"   # 去前缀 v、去点、去连字符后连写
@@ -29,6 +29,7 @@ convention:
 
 | 输入版本 | slug | 本地镜像 | 远程镜像 | 容器名 |
 |---------|------|---------|---------|--------|
+| `v20261124-New-G` | `v20261124newg` | `ysp-live:v20261124-New-G` | `wuenci514/ysp-live:v20261124-New-G` | `ysp-live-v20261124newg` |
 | `v20261124-G` | `v20261124` | `ysp-live:v20261124-G` | `wuenci514/ysp-live:v20261124-G` | `ysp-live-v20261124` |
 | `v11.3-G` | `v113g` | `ysp-live:v11.3-G` | `wuenci514/ysp-live:v11.3-G` | `ysp-live-v113g` |
 | `v11.2-G` | `v112g` | `ysp-live:v11.2-G` | `wuenci514/ysp-live:v11.2-G` | `ysp-live-v112g` |
@@ -64,7 +65,8 @@ convention:
 | v9.4-G | v94g | `ysp-live:v9.4-G` | `wuenci514/ysp-live:v9.4-G` | `ysp-live-v94g` |
 | v9.5-G | v95g | `ysp-live:v9.5-G` | `wuenci514/ysp-live:v9.5-G` | `ysp-live-v95g` |
 | v9.6-G | v96g | `ysp-live:v9.6-G` | `wuenci514/ysp-live:v9.6-G` | `ysp-live-v96g` |
-| **v20261124-G** ⭐ | **v20261124** | `ysp-live:v20261124-G` | `wuenci514/ysp-live:v20261124-G` | `ysp-live-v20261124` |
+| **v20261124-New-G** ⭐ | **v20261124newg** | `ysp-live:v20261124-New-G` | `wuenci514/ysp-live:v20261124-New-G` | `ysp-live-v20261124newg` |
+| v20261124-G | v20261124 | `ysp-live:v20261124-G` | `wuenci514/ysp-live:v20261124-G` | `ysp-live-v20261124` |
 | v11.3-G | v113g | `ysp-live:v11.3-G` | `wuenci514/ysp-live:v11.3-G` | `ysp-live-v113g` |
 | v11.2-G | v112g | `ysp-live:v11.2-G` | `wuenci514/ysp-live:v11.2-G` | `ysp-live-v112g` |
 | v10.0-G | v100g | `ysp-live:v10.0-G` | `wuenci514/ysp-live:v10.0-G` | `ysp-live-v100g` |
@@ -76,7 +78,7 @@ convention:
 | v8.1-G | v81g | `ysp-live:v8.1-G` | `wuenci514/ysp-live:v8.1-G` | `ysp-live-v81g` |
 | v9.0-G | v90g | `ysp-live:v9.0-G` | `wuenci514/ysp-live:v9.0-G` | `ysp-live-v90g` |
 
-> `latest` 浮动标签同时存在于本地与远程，始终指向 `latest_points_to`（当前 `v20261124-G`），
+> `latest` 浮动标签同时存在于本地与远程，始终指向 `latest_points_to`（当前 `v20261124-New-G`），
 > 其 digest 必须与该版本标签完全一致。
 
 ---
@@ -188,7 +190,7 @@ services:
 - 早期容器 `ysp-live-v3.0` 等**保留了点号**（非 slug 形式）。新规要求去点，但因历史容器已存在，
   **仅对新版本严格执行 slug**；重命名旧容器非必须（播放器订阅地址不受影响）。
 - Docker Hub 网页上残留的旧 `9.4` tag（非 `v9.4-G`）需手动在 Hub 仓库 Tags 页删除，才能真正干净。
-- 本规范自 **v9.4-G**（容器 `ysp-live-v94g`）起作为权威来源执行；后续版本一律照此生成。当前 `latest` 指向 **v20261124-G**（容器 `ysp-live-v20261124`）。
+- 本规范自 **v9.4-G**（容器 `ysp-live-v94g`）起作为权威来源执行；后续版本一律照此生成。当前 `latest` 指向 **v20261124-New-G**（容器 `ysp-live-v20261124newg`）。
 
 ---
 
